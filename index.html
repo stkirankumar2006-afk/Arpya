@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arpya | The Art of Gifting</title>
+    <meta name="description" content="Arpya – The Gifting Company. Discover curated luxury gift collections, premium corporate hampers, and bespoke gifting experiences.">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="main-header">
+        <div class="header-top">
+            <div class="logo-container">
+                <a href="index.html" class="logo">
+                    <span class="logo-main">Arpya</span>
+                    <span class="logo-subtitle">— The Gifting Company —</span>
+                </a>
+            </div>
+            
+            <div class="search-bar">
+                <input type="text" placeholder="Search for gifts, corporate hampers and more" id="searchInput">
+                <button type="button" id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <div class="nav-links">
+                <!-- Login Button -->
+                <div class="dropdown" id="loginDropdown">
+                    <button class="nav-btn login-btn" id="loginTriggerBtn" onclick="toggleLoginDropdown(event)">
+                        <i class="fa-regular fa-user" style="font-size:14px;"></i> Login
+                    </button>
+                    <div class="dropdown-menu login-dropdown-menu" id="loginDropdownMenu">
+                        <div class="login-dropdown-header">
+                            <span>New customer?</span>
+                            <a href="#" onclick="openLoginModal();closeLoginDropdown();">Sign Up</a>
+                        </div>
+                        <ul class="login-dropdown-list">
+                            <li><a href="#" onclick="openLoginModal();closeLoginDropdown();"><i class="fa-regular fa-user"></i> My Profile</a></li>
+                            <li><a href="#" onclick="openLoginModal();closeLoginDropdown();"><i class="fa-solid fa-box-open"></i> Orders</a></li>
+                            <li><a href="#" onclick="openLoginModal();closeLoginDropdown();"><i class="fa-regular fa-heart"></i> Wishlist</a></li>
+                            <li><a href="#" onclick="openLoginModal();closeLoginDropdown();"><i class="fa-solid fa-gift"></i> Rewards</a></li>
+                            <li><a href="#" onclick="openLoginModal();closeLoginDropdown();"><i class="fa-solid fa-tag"></i> Coupons</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- More Dropdown -->
+                <div class="dropdown" id="moreDropdown">
+                    <a href="#" class="nav-item more-btn" id="moreTriggerBtn" onclick="toggleMoreDropdown(event)">
+                        More <i class="fa-solid fa-angle-down" style="font-size:12px;"></i>
+                    </a>
+                    <div class="dropdown-menu more-dropdown-menu" id="moreDropdownMenu">
+                        <ul class="more-dropdown-list">
+                            <li><a href="#"><i class="fa-solid fa-building"></i> Sell on Arpya</a></li>
+                            <li><a href="admin.html"><i class="fa-solid fa-gauge"></i> Admin Dashboard</a></li>
+                            <li><a href="#"><i class="fa-brands fa-wpforms"></i> Corporate Enquiry</a></li>
+                            <li><a href="#"><i class="fa-solid fa-headset"></i> Customer Support</a></li>
+                            <li><a href="#"><i class="fa-solid fa-mobile-screen"></i> Download App</a></li>
+                            <li class="divider"></li>
+                            <li><a href="#"><i class="fa-solid fa-newspaper"></i> Arpya Stories</a></li>
+                            <li><a href="#"><i class="fa-solid fa-scroll"></i> Blog</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Cart Button -->
+                <a href="#" class="nav-item cart-btn" id="cartNavBtn" onclick="openCart(event)">
+                    <div class="cart-icon-wrapper">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="cart-badge" id="cartBadge" style="display:none;">0</span>
+                    </div>
+                    My Cart
+                </a>
+            </div>
+        </div>
+        
+        <div class="header-bottom">
+            <ul class="categories-nav">
+                <li><a href="#" onclick="filterCategory(event,'all')">All Categories <i class="fa-solid fa-angle-down"></i></a></li>
+                <li><a href="#" onclick="filterCategory(event,'Corporate')">Corporate Gifts</a></li>
+                <li><a href="#" onclick="filterCategory(event,'Wedding')">Wedding Hampers</a></li>
+                <li><a href="#" onclick="filterCategory(event,'Festive')">Festive Collections</a></li>
+                <li><a href="#" onclick="filterCategory(event,'Personalized')">Personalized</a></li>
+                <li><a href="#" onclick="filterCategory(event,'Anniversary')">Anniversary</a></li>
+                <li><a href="#" onclick="filterCategory(event,'Birthday')">Birthday</a></li>
+                <li><a href="#" onclick="filterCategory(event,'Premium')">Premium Deals</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ===================== LOGIN MODAL ===================== -->
+    <div class="modal-overlay" id="loginModalOverlay" onclick="closeLoginModal()"></div>
+    <div class="modal login-modal" id="loginModal">
+        <button class="modal-close-btn" onclick="closeLoginModal()"><i class="fa-solid fa-xmark"></i></button>
+        <div class="login-modal-left">
+            <h2>Login</h2>
+            <p>Get access to your Orders, Wishlist and Recommendations</p>
+            <img src="https://static-assets-web.flixcart.com/batman-returns/batman-returns/p/images/login_image-2f9f2e.png" alt="Login" onerror="this.style.display='none'">
+        </div>
+        <div class="login-modal-right">
+            <div class="login-tabs">
+                <button class="login-tab active" id="tabLogin" onclick="switchTab('login')">Login</button>
+                <button class="login-tab" id="tabSignup" onclick="switchTab('signup')">Sign Up</button>
+            </div>
+
+            <div id="loginForm">
+                <div class="form-group" style="margin-bottom:1.2rem;">
+                    <label for="loginEmail">Email / Mobile Number</label>
+                    <input type="text" id="loginEmail" class="form-control" placeholder="Enter Email or Mobile">
+                </div>
+                <div class="form-group" style="margin-bottom:1.2rem;">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="Enter Password">
+                </div>
+                <p style="font-size:0.8rem;color:var(--text-gray);margin-bottom:1.2rem;">
+                    By continuing, you agree to Arpya's <a href="#" style="color:var(--primary);">Terms of Use</a> and <a href="#" style="color:var(--primary);">Privacy Policy</a>.
+                </p>
+                <button class="btn-primary-full" onclick="handleLogin()">LOGIN SECURELY</button>
+                <div class="or-divider"><span>OR</span></div>
+                <button class="btn-outline-full"><i class="fa-brands fa-google"></i> Continue with Google</button>
+            </div>
+
+            <div id="signupForm" style="display:none;">
+                <div class="form-group" style="margin-bottom:1rem;">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" class="form-control" placeholder="Enter Full Name">
+                </div>
+                <div class="form-group" style="margin-bottom:1rem;">
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail" class="form-control" placeholder="Enter Email">
+                </div>
+                <div class="form-group" style="margin-bottom:1rem;">
+                    <label for="signupPhone">Mobile Number</label>
+                    <input type="tel" id="signupPhone" class="form-control" placeholder="Enter Mobile Number">
+                </div>
+                <div class="form-group" style="margin-bottom:1.2rem;">
+                    <label for="signupPass">Password</label>
+                    <input type="password" id="signupPass" class="form-control" placeholder="Create Password">
+                </div>
+                <button class="btn-primary-full" onclick="handleSignup()">CREATE ACCOUNT</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== CART SIDEBAR ===================== -->
+    <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>My Cart</h3>
+            <button class="cart-close-btn" onclick="closeCart()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-body" id="cartBody">
+            <!-- Cart items injected here -->
+        </div>
+        <div class="cart-footer" id="cartFooter" style="display:none;">
+            <div class="cart-total-row">
+                <span>Total Amount</span>
+                <span id="cartTotalAmt">₹0</span>
+            </div>
+            <button class="btn-primary-full" onclick="alert('Checkout coming soon!')">
+                <i class="fa-solid fa-lock"></i> PLACE ORDER SECURELY
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================== MAIN CONTENT ===================== -->
+    <main class="main-container">
+        <!-- Luxury Hero Banner -->
+        <div class="promo-banner">
+            <div class="banner-ornament">✦</div>
+            <div class="banner-content">
+                <p class="banner-eyebrow">Curated Exclusively for You</p>
+                <h2>The Grand Gifting Soirée</h2>
+                <div class="banner-divider"><span></span><i class="fa-solid fa-gem"></i><span></span></div>
+                <p class="banner-sub">Up to 60% Off on Premium Hampers &amp; Bespoke Corporate Collections</p>
+                <a href="#" class="banner-cta">Explore Collection <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="banner-ornament">✦</div>
+        </div>
+
+        <div class="store-layout">
+            <!-- Left Sidebar Filters -->
+            <aside class="sidebar">
+                <div class="filter-section">
+                    <h3>Filters</h3>
+                </div>
+                <div class="filter-section">
+                    <h4>CATEGORIES</h4>
+                    <ul class="filter-list">
+                        <li><label><input type="checkbox" onchange="applyFilters()"> Corporate Hampers</label></li>
+                        <li><label><input type="checkbox" onchange="applyFilters()"> Wedding &amp; Anniversary</label></li>
+                        <li><label><input type="checkbox" onchange="applyFilters()"> Chocolates &amp; Sweets</label></li>
+                        <li><label><input type="checkbox" onchange="applyFilters()"> Custom Engraved</label></li>
+                    </ul>
+                </div>
+                <div class="filter-section">
+                    <h4>PRICE</h4>
+                    <input type="range" min="0" max="10000" class="price-slider" id="priceSlider" oninput="updatePriceMax(this.value)">
+                    <div class="price-inputs">
+                        <input type="text" placeholder="Min" value="₹0" readonly>
+                        <span>to</span>
+                        <input type="text" id="priceMaxDisplay" placeholder="Max" value="₹10000+">
+                    </div>
+                </div>
+                <div class="filter-section">
+                    <h4>CUSTOMER RATINGS</h4>
+                    <ul class="filter-list">
+                        <li><label><input type="checkbox" onchange="applyFilters()"> 4★ &amp; above</label></li>
+                        <li><label><input type="checkbox" onchange="applyFilters()"> 3★ &amp; above</label></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Main Products Section -->
+            <section class="products-section">
+                <div class="section-header">
+                    <h2 id="sectionTitle">Deals of the Day</h2>
+                    <button class="view-all-btn" onclick="loadProducts()">VIEW ALL</button>
+                </div>
+                <div id="productsGrid" class="products-grid">
+                    <!-- Products injected here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer-bottom">
+        <div class="footer-links">
+            <div class="footer-column">
+                <h5>ABOUT</h5>
+                <a href="#">Contact Us</a>
+                <a href="#">About Us</a>
+                <a href="#">Careers</a>
+                <a href="#">Arpya Stories</a>
+            </div>
+            <div class="footer-column">
+                <h5>HELP</h5>
+                <a href="#">Payments</a>
+                <a href="#">Shipping</a>
+                <a href="#">Cancellation &amp; Returns</a>
+                <a href="#">FAQ</a>
+            </div>
+            <div class="footer-column">
+                <h5>POLICY</h5>
+                <a href="#">Return Policy</a>
+                <a href="#">Terms Of Use</a>
+                <a href="#">Security</a>
+                <a href="#">Privacy</a>
+            </div>
+            <div class="footer-column border-left">
+                <h5>Mail Us:</h5>
+                <p>Arpya Gifting Pvt Ltd,<br>Buildings Alyssa, Begonia &amp;<br>Clove Embassy Tech Village,<br>Outer Ring Road, Devarabeesanahalli Village,<br>Bengaluru, 560103,<br>Karnataka, India</p>
+            </div>
+        </div>
+        <div class="footer-credits">
+            <p>&copy; 2026 Arpya.com</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
