@@ -74,9 +74,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function saveProducts() {
-        localStorage.setItem('arpya_products', JSON.stringify(products));
-        renderTable();
-        updateStats();
+        try {
+            localStorage.setItem('arpya_products', JSON.stringify(products));
+            renderTable();
+            updateStats();
+        } catch (e) {
+            console.error("Error saving to localStorage:", e);
+            if (e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED') {
+                alert("Storage limit exceeded! The image you uploaded might be too large, or you have too many products. Please use a smaller image or delete some products.");
+                // Revert the last added product to avoid inconsistent state
+                products.pop(); 
+            } else {
+                alert("Failed to save product due to a storage error.");
+            }
+        }
     }
     
     function updateStats() {
@@ -244,8 +255,8 @@ function handleImageUpload(input) {
     const file = input.files[0];
     if (!file) return;
 
-    if (file.size > 5 * 1024 * 1024) {
-        alert('Image too large. Please choose a file under 5 MB.');
+    if (file.size > 2 * 1024 * 1024) {
+        alert('Image too large. Please choose a file under 2 MB to fit in local storage.');
         input.value = '';
         return;
     }
@@ -278,3 +289,32 @@ function resetImageUpload() {
     placeholder.style.display = 'flex';
     area.classList.remove('has-image');
 }
+
+/* ── Admin Authentication ── */
+document.addEventListener('DOMContentLoaded', () => {
+    // Check if already authenticated in this session
+    if (sessionStorage.getItem('arpya_admin_auth') === 'true') {
+        const overlay = document.getElementById('adminLoginOverlay');
+        if (overlay) overlay.style.display = 'none';
+    }
+    
+    // Add enter key support
+    const passInput = document.getElementById('adminPassword');
+    if (passInput) {
+        passInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') checkAdminPassword();
+        });
+    }
+});
+
+window.checkAdminPassword = function() {
+    const pass = document.getElementById('adminPassword').value;
+    // Set your master password here
+    if (pass === 'arpya123' || pass === 'admin') {
+        sessionStorage.setItem('arpya_admin_auth', 'true');
+        document.getElementById('adminLoginOverlay').style.display = 'none';
+    } else {
+        document.getElementById('adminLoginError').style.display = 'block';
+        document.getElementById('adminPassword').value = '';
+    }
+};
